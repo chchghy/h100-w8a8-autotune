@@ -51,12 +51,9 @@
   ```
 
 ## 4. Repository Map
-- `v18-model-autotune/`: Model-guided autotune selector code, training/eval data, and pure-NumPy JSON models
-  - `experiments/h100_w8a8/model_selector.py`: Three-layer selector (Layer 1 pruning, Layer 2 hardware features, Layer 3 multi-regime 3-seed bagged GBDT + diversified `select_topk`)
-  - `experiments/h100_w8a8/model_autotune.py`: Candidate generation, Top-K selection, CMake build & H100 benchmark driver
-  - `experiments/h100_w8a8/test_model_selector.py`: Contract, parity, schema, and sklearn-blocked inference unit tests
-  - `data/`: `v18_dataset_288.csv`, `v18_dataset_336.csv` (leak-free), `unseen_60_llm_shapes.txt`, `unseen_288_llm_shapes.txt`
-  - `models/`: `v18_selector_general.json`, `v18_selector_thermal.json` (`format_version = 4`, pure-NumPy inference)
+- `v18-model-autotune/`: **Complete runnable V18 CUDA kernels + V6 model-guided autotune** (CMakeLists, `native_sm90_*.{cu,cuh}`, `warp/mygemm/`, `mygemm/`, `experiments/h100_w8a8/{model_selector.py,model_autotune.py,latest_tuning.py,bench_full_ab.py,test_*.py}`, `data/`, `models/`)
+- `mygemm/v1` ~ `mygemm/v18` + `mygemm/VERSION_MAP.md`: Historical H100 W8A8 GEMM kernel evolution source archive (build/results excluded)
+- `benchmarks/`, `cudnn/`, `vllm_cutlass/`: Baseline comparison benchmark scripts
 - `docs/`: Architecture & design reports, `EXPERIMENTS.md` (ledger + dead-ends), `HANDOFF.md` (live state)
 - `results/`: Historical & latest Excel benchmark reports (`V17..V18`, `Unseen30/60/288 V1–V6`) and paired CSV summaries
 
