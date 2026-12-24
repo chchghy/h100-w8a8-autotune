@@ -1,0 +1,65 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# Compiled CUDA / C++ build artifacts
+build/
+dist/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+*.so
+*.dylib
+*.ptx
+*.cubin
+*.fatbin
+*.hsaco
+*.co
+.ninja_deps
+.ninja_log
+.triton/
+
+# Profiler dumps & traces
+*.nsys-rep
+*.ncu-rep
+*.qdrep
+*.sqlite
+*.rpd
+rocprof*
+prof_outputs/
+torch_trace*/
+*.json.gz
+
+# Logs & heavy raw candidate sweeps (keep Excel summaries, best_config.csv, paired_vs_cutlass.csv, and models/*.json)
+logs/
+*.log
+results/*/candidates.csv
+*.tar.gz
+*.zip
+
+# Heavy model/data caches (explicitly allow v18-model-autotune/models/*.json and data/*.csv)
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.gguf
+*.npy
+*.npz
+*.h5
+*.parquet
+weights/
+checkpoints/
+hf_cache/
